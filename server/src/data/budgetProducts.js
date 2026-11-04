@@ -7,24 +7,7 @@ const budgetTiers = [
     image: '/images/Blue-HBD.png',
     names: ['Happy Birthday Banner'],
   },
-  {
-    amount: 19,
-    minimumPrice: 9,
-    category: 'Abhi',
-    image: '/images/Silver.png',
-    names: [
-      'Silver Foil Curtain',
-    ],
-  },
-  {
-    amount: 19,
-    minimumPrice: 9,
-    category: 'Abhi1',
-    image: '/images/Blue-HBD.png',
-    names: [
-      'Banner',
-    ],
-  },
+ 
   {
     amount: 19,
     minimumPrice: 9,

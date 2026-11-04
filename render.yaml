@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: partyvello-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CLIENT_URL
+        value: https://partyvello.netlify.app
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_GATE_PIN
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

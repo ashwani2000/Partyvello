@@ -1,11 +1,10 @@
 import { useRef, useState } from 'react';
-import { BadgePercent, ChevronLeft, ChevronRight, Gift, PartyPopper, ShoppingBag, Star, Tag } from 'lucide-react';
+import { BadgePercent, ChevronLeft, ChevronRight, PartyPopper, ShoppingBag, Star, Tag } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ProductCard from './ProductCard';
 import { useApp } from '../context/AppContext';
 
 const budgetRanges = [
-  { amount: 9, icon: Gift },
   { amount: 19, icon: PartyPopper },
   { amount: 29, icon: ShoppingBag },
   { amount: 49, icon: BadgePercent },
@@ -15,23 +14,27 @@ const budgetRanges = [
 ];
 
 export default function BudgetLinks({ excludedAmounts = [] }) {
-  const { products } = useApp();
+  const { products = [] } = useApp();
   const sliderRef = useRef(null);
-  const visibleRanges = budgetRanges.filter(({ amount }) => !excludedAmounts.includes(amount));
+
+  const visibleRanges = budgetRanges.filter(
+    ({ amount }) => !excludedAmounts.includes(amount),
+  );
   const [selectedAmount, setSelectedAmount] = useState(visibleRanges[0]?.amount);
   const activeAmount = visibleRanges.some(({ amount }) => amount === selectedAmount)
     ? selectedAmount
     : visibleRanges[0]?.amount;
   const budgetProducts = products
-  .filter((product) =>
-    Number.isFinite(Number(product.price)) &&
-    Number(product.price) <= activeAmount
-  )
-  .sort((first, second) => Number(first.price) - Number(second.price))
-  .slice(0, 15);
+    .filter((product) => {
+      const price = Number(product.price);
+      return Number.isFinite(price) && price <= Number(activeAmount);
+    })
+    .sort((first, second) => Number(first.price) - Number(second.price))
+    .slice(0, 15);
 
   const slideProducts = (direction) => {
     if (!sliderRef.current) return;
+
     sliderRef.current.scrollBy({
       left: direction * sliderRef.current.clientWidth * 0.8,
       behavior: 'smooth',

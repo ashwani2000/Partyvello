@@ -151,22 +151,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container section-block">
-        <div className="section-heading row-between">
-          <div>
-            <span className="eyebrow">Featured collection</span>
-            <h2>Top picks for birthdays</h2>
-          </div>
-          <Link to="/products" className="text-link">View all products</Link>
-        </div>
-
-        <div className="product-grid three-col featured-home-grid">
-          {featuredProducts.map((product) => (
-            <ProductCard key={product.id} product={product} featuredCartIconOnly />
-          ))}
-        </div>
-      </section>
-
       <section className="container section-block deals-section">
         <div className="section-heading row-between">
           <div>
