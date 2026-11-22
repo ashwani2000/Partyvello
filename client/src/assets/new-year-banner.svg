@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 800" fill="none">
+  <defs>
+    <linearGradient id="newyear-sky" x1="900" y1="0" x2="900" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#11133F"/>
+      <stop offset=".57" stop-color="#40236D"/>
+      <stop offset="1" stop-color="#9B3D70"/>
+    </linearGradient>
+    <radialGradient id="newyear-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 390 -500 0 1460 455)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F994C5" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#F994C5" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="newyear-clock" x1="1410" y1="342" x2="1580" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF0BC"/>
+      <stop offset="1" stop-color="#E9AE57"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#newyear-sky)" d="M0 0h1800v800H0z"/>
+  <path fill="url(#newyear-glow)" d="M0 0h1800v800H0z"/>
+  <g fill="#FFF0C4">
+    <circle cx="1020" cy="88" r="3"/><circle cx="1148" cy="183" r="4"/><circle cx="1327" cy="92" r="3"/>
+    <circle cx="1700" cy="100" r="4"/><circle cx="1760" cy="294" r="3"/><circle cx="1092" cy="358" r="3"/>
+    <circle cx="1602" cy="280" r="3"/><circle cx="1240" cy="270" r="2"/>
+  </g>
+  <g stroke-linecap="round">
+    <g transform="translate(1320 205)" stroke="#FFD66E" stroke-width="5">
+      <path d="M0-110v220M-110 0h220M-78-78l156 156m0-156L-78 78"/>
+      <path d="M-42-101 0 0l42-101M-101-42 0 0l101 42M-101 42 0 0l101-42M-42 101 0 0l42 101"/>
+      <circle r="8" fill="#FFF4C7" stroke="none"/>
+    </g>
+    <g transform="translate(1665 260)" stroke="#FF8AB8" stroke-width="4">
+      <path d="M0-78v156M-78 0h156M-55-55l110 110m0-110L-55 55"/>
+      <path d="M-30-72 0 0l30-72M-72-30 0 0l72 30M-72 30 0 0l72-30M-30 72 0 0l30 72"/>
+      <circle r="7" fill="#FFE5B5" stroke="none"/>
+    </g>
+    <g transform="translate(1095 380)" stroke="#7BE6E0" stroke-width="4">
+      <path d="M0-58v116M-58 0h116M-41-41l82 82m0-82L-41 41"/>
+      <circle r="6" fill="#E8FFFF" stroke="none"/>
+    </g>
+  </g>
+  <g fill="#FAD66F">
+    <path d="m1190 375 9 20 22 2-17 14 5 21-19-11-19 11 5-21-17-14 22-2 9-20Z"/>
+    <path d="m1530 116 7 15 17 2-13 11 4 16-15-8-14 8 3-16-13-11 17-2 7-15Z"/>
+    <path d="m1740 425 7 15 17 2-13 11 4 16-15-8-14 8 3-16-13-11 17-2 7-15Z"/>
+  </g>
+  <path d="M0 679c232-30 393 18 602-3 238-23 367-4 562 15 211 21 411 5 636-24v133H0V679Z" fill="#21163E"/>
+  <g fill="#281B49">
+    <path d="M0 605h145v195H0zM30 560h85v45H30zM48 516h49l18 44H30l18-44Z"/>
+    <path d="M1650 580h150v220h-150zM1680 530h90v50h-90zM1698 486h54l18 44h-90l18-44Z"/>
+    <path d="M1200 635h106v165h-106zM1223 598h60v37h-60z"/>
+  </g>
+  <g fill="#FFD978">
+    <path d="M44 585h12v15H44zM93 585h12v15H93zM1683 555h13v17h-13zM1732 555h13v17h-13z"/>
+    <path d="M1230 666h12v18h-12zM1265 666h12v18h-12z"/>
+  </g>
+  <g transform="translate(1455 438)">
+    <circle r="111" fill="url(#newyear-clock)" stroke="#FFF0C4" stroke-width="8"/>
+    <circle r="92" stroke="#9D4C67" stroke-width="4"/>
+    <g stroke="#9D4C67" stroke-width="5" stroke-linecap="round">
+      <path d="M0-83v11m59-70-8 10m70 49-11 4m70 59-11-4m-59 70 4-11M0 83V72m-59 70 8-10m-70-49 11-4m-70-59 11 4m59-70-4 11"/>
+      <path d="M0 0v-63m0 63 49 32"/>
+    </g>
+    <circle r="8" fill="#9D4C67"/>
+  </g>
+  <g fill="#F9A3D3">
+    <path d="m1170 540 8 13 15 3-11 11 2 15-14-7-13 7 2-15-11-11 15-3 7-13Z"/>
+    <path d="m1655 525 7 11 13 3-10 9 2 14-12-6-12 6 2-14-10-9 13-3 7-11Z"/>
+  </g>
+</svg>

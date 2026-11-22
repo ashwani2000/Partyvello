@@ -1,5 +1,5 @@
 const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
-const defaultApiUrl = import.meta.env.DEV ? 'http://localhost:5000/api' : '/api';
+const defaultApiUrl = '/api';
 
 export const API_BASE_URL = (configuredApiUrl || defaultApiUrl).replace(/\/+$/, '');
 

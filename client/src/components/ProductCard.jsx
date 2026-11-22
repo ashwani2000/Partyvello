@@ -24,7 +24,7 @@ export default function ProductCard({
 
   return (
     <article
-      className={`product-card ${homepageCompact ? 'homepage-compact-product-card' : ''} ${featuredCartIconOnly ? 'featured-home-product-card' : ''} ${catalogListing ? 'catalog-listing-product-card' : ''}`}
+      className={`product-card ${product.category === 'Balloons' ? 'balloon-product-card' : ''} ${homepageCompact ? 'homepage-compact-product-card' : ''} ${featuredCartIconOnly ? 'featured-home-product-card' : ''} ${catalogListing ? 'catalog-listing-product-card' : ''}`}
       role="link"
       tabIndex={0}
       aria-label={`View ${product.name} details`}
@@ -59,7 +59,7 @@ export default function ProductCard({
             />
           )}
           <span>₹{product.price}</span>
-          {catalogListing && (
+          {!homepageCompact && !featuredCartIconOnly && (
             <ProductCartControl
               product={product}
               iconOnly

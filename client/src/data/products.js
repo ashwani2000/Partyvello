@@ -1,3 +1,150 @@
+export const balloonImageGroups = [
+  {
+    name: 'Pink balloons',
+    images: [
+      '/images/Balloons/Glossy Pink Balloon Bouquet.png',
+      '/images/Balloons/Metallic Pink Balloons Feature Poster.png',
+      '/images/Balloons/Glossy Fuchsia Deflated Balloon Pile.png',
+    ],
+  },
+  {
+    name: 'Blue balloons',
+    images: [
+      '/images/Balloons/Glossy Blue Balloon Bouquet.png',
+      '/images/Balloons/Glossy Blue Balloon Cluster.png',
+      '/images/Balloons/Heap of Glossy Blue Balloons.png',
+    ],
+  },
+  {
+    name: 'Green balloons',
+    images: [
+      '/images/Balloons/Glossy Emerald Green Balloon Bouquet.png',
+      '/images/Balloons/Glossy Emerald Green Balloon Heap.png',
+      '/images/Balloons/Metallic Green Balloon Infographic.png',
+    ],
+  },
+];
+
+export const balloonColorGroups = [
+  {
+    ...balloonImageGroups[0],
+    title: 'Metallic Pink Balloons',
+    description: 'A complete bunch of metallic pink balloons for birthdays, celebrations, and party decor.',
+  },
+  {
+    ...balloonImageGroups[1],
+    title: 'Metallic Blue Balloons',
+    description: 'A complete bunch of metallic blue balloons for birthdays, celebrations, and party decor.',
+    images: [
+      ...balloonImageGroups[1].images.filter(
+        (image) => image !== '/images/Balloons/Heap of Glossy Blue Balloons.png',
+      ),
+      '/images/Balloons/Metallic Blue Balloons – 10 Inch.png',
+    ],
+  },
+  {
+    ...balloonImageGroups[2],
+    title: 'Metallic Green Balloons',
+    description: 'A complete bunch of metallic green balloons for birthdays, celebrations, and party decor.',
+  },
+  {
+    name: 'Red balloons',
+    title: 'Metallic Red Balloons',
+    description: 'A complete bunch of metallic red balloons for birthdays, celebrations, and party decor.',
+    images: [
+      '/images/Balloons/Glossy Red Balloon Bouquet.png',
+      '/images/Balloons/Metallic Red Balloons 10-Inch Showcase.png',
+      '/images/Balloons/Glossy Red Deflated Balloon Pile.png',
+    ],
+  },
+  {
+    name: 'Orange balloons',
+    title: 'Metallic Orange Balloons',
+    description: 'A complete bunch of metallic orange balloons for birthdays, celebrations, and party decor.',
+    images: [
+      '/images/Balloons/Glossy Orange Balloon Bouquet.png',
+      '/images/Balloons/Metallic Orange Balloon Feature Poster.png',
+      '/images/Balloons/Pile of Glossy Orange Deflated Balloons.png',
+    ],
+  },
+  {
+    name: 'Black balloons',
+    title: 'Metallic Black Balloons',
+    description: 'A complete bunch of metallic black balloons for birthdays, celebrations, and party decor.',
+    images: [
+      '/images/Balloons/Glossy Black Balloon Bouquet.png',
+      '/images/Balloons/Metallic Black Balloon Infographic.png',
+      '/images/Balloons/Glossy Pile of Black Balloons.png',
+    ],
+  },
+  {
+    name: 'Sky Blue balloons',
+    title: 'Metallic Sky Blue Balloons',
+    description: 'A complete bunch of metallic sky blue balloons for birthdays, celebrations, and party decor.',
+    images: [
+      '/images/Balloons/Glossy Sky Blue Balloon Bouquet.png',
+      '/images/Balloons/Metallic Sky Blue Balloon Set.png',
+      '/images/Balloons/Heap of Glossy Blue Balloons.png',
+    ],
+  },
+  {
+    name: 'White balloons',
+    title: 'Metallic White Balloons',
+    description: 'A complete bunch of metallic white balloons for birthdays, celebrations, and party decor.',
+    images: [
+      '/images/Balloons/Glossy White Balloon Bouquet.png',
+      '/images/Balloons/Metallic White Balloons Infographic.png',
+      '/images/Balloons/Pile of White Latex Balloons.png',
+    ],
+  },
+];
+
+const getImageFileName = (image) => {
+  const source = String(image ?? '').split(/[?#]/, 1)[0];
+  return source.slice(source.lastIndexOf('/') + 1).toLowerCase();
+};
+
+export const getBalloonColorGroupForImage = (image) => {
+  const imageName = getImageFileName(image);
+  return balloonColorGroups.find((group) =>
+    group.images.some((groupImage) => getImageFileName(groupImage) === imageName),
+  );
+};
+
+export const getBalloonProductPresentation = (product) => {
+  if (product?.category !== 'Balloons') return product;
+
+  const colorGroup = getBalloonColorGroupForImage(product.image);
+  if (!colorGroup) return product;
+
+  return {
+    ...product,
+    name: colorGroup.title,
+    description: colorGroup.description,
+    image: colorGroup.images[0],
+    images: colorGroup.images,
+  };
+};
+
+export const balloonImagePaths = [
+  ...balloonImageGroups.flatMap((group) => group.images),
+  '/images/Balloons/Metallic Red Balloons 10-Inch Showcase.png',
+  '/images/Balloons/Glossy Orange Balloon Bouquet.png',
+  '/images/Balloons/Glossy Black Balloon Bouquet.png',
+  '/images/Balloons/Glossy Pile of Black Balloons.png',
+  '/images/Balloons/Glossy Red Balloon Bouquet.png',
+  '/images/Balloons/Glossy Red Deflated Balloon Pile.png',
+  '/images/Balloons/Glossy Sky Blue Balloon Bouquet.png',
+  '/images/Balloons/Glossy White Balloon Bouquet.png',
+  '/images/Balloons/Metallic Black Balloon Infographic.png',
+  '/images/Balloons/Metallic Blue Balloons – 10 Inch.png',
+  '/images/Balloons/Metallic Orange Balloon Feature Poster.png',
+  '/images/Balloons/Metallic Sky Blue Balloon Set.png',
+  '/images/Balloons/Metallic White Balloons Infographic.png',
+  '/images/Balloons/Pile of Glossy Orange Deflated Balloons.png',
+  '/images/Balloons/Pile of White Latex Balloons.png',
+];
+
 const baseProducts = [
   {
     id: '1',
@@ -9,7 +156,7 @@ const baseProducts = [
     description: 'Premium metallic balloon pack for birthday celebrations and photo corners.',
     stock: 24,
     rating: 4.8,
-    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[0],
     featured: true,
     availability: 'In Stock',
   },
@@ -93,7 +240,7 @@ const baseProducts = [
     description: 'Soft pastel balloons and garland accessories for a colorful birthday backdrop.',
     stock: 21,
     rating: 4.7,
-    image: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[1],
     availability: 'In Stock',
   },
   {
@@ -106,7 +253,7 @@ const baseProducts = [
     description: 'Shimmering number balloons to make milestone birthdays stand out.',
     stock: 34,
     rating: 4.6,
-    image: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[2],
     availability: 'In Stock',
   },
   {
@@ -249,7 +396,7 @@ const baseProducts = [
     description: 'A cheerful mix of confetti and solid-color balloons for birthday celebrations.',
     stock: 25,
     rating: 4.7,
-    image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[3],
     availability: 'In Stock',
   },
   {
@@ -329,6 +476,8 @@ const budgetTiers = [
       'Printed Paper Napkin Set', 'Mini Treat Bag', 'Pastel Paper Cup', 'Birthday Badge',
       'Colorful Paper Straw Pack', 'Small Balloon Pack', 'Party Invitation Card', 'Foil Star Sticker Pack',
       'Cake Topper Pick', 'Paper Streamer Roll',
+      'Birthday Thank-You Sticker Sheet', 'Mini Paper Party Hat', 'Colorful Birthday Candle',
+      'Confetti Favor Packet', 'Mini Paper Cup',
     ],
   },
   {
@@ -346,7 +495,7 @@ const budgetTiers = [
     amount: 49,
     minimumPrice: 29,
     category: 'Balloons',
-    image: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=80',
+    images: balloonImagePaths.slice(5),
     names: [
       'Pastel Balloon Trio', 'Metallic Balloon Bouquet', 'Mini Balloon Garland Pack', 'Birthday Balloon Banner',
       'Number Balloon Decoration', 'Confetti Balloon Bundle', 'Balloon Knotter Tool', 'Balloon Ribbon Set',
@@ -395,7 +544,9 @@ const budgetProducts = budgetTiers.flatMap((tier, tierIndex) => {
 
   return tier.names.map((name, itemIndex) => {
     const price = Math.max(2, tier.minimumPrice + ((itemIndex * 3) % priceRange));
-    const id = String(19 + tierIndex * 10 + itemIndex);
+    const id = itemIndex < 10
+      ? String(19 + tierIndex * 10 + itemIndex)
+      : `budget-${tier.amount}-${itemIndex + 1}`;
 
     return {
       id,
@@ -407,7 +558,7 @@ const budgetProducts = budgetTiers.flatMap((tier, tierIndex) => {
       description: `${name} for birthdays, party tables, and cheerful celebrations.`,
       stock: 12 + itemIndex,
       rating: 4.3 + (itemIndex % 7) / 10,
-      image: tier.image,
+      image: tier.images ? tier.images[itemIndex] : tier.image,
       availability: 'In Stock',
       budgetAmount: tier.amount,
     };

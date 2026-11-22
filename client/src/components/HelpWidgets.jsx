@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, Bot, MessageCircle, Send, X } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 
-const suggestions = ['Find balloons', 'Under ₹500', 'Contact details'];
+const suggestions = ['Balloons', 'Under ₹500', 'Contact Us', 'Founders', 'Decor', ];
 
 function getAssistantReply(message, products) {
   const query = message.toLowerCase();

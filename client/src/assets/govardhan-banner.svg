@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 800" fill="none">
+  <defs>
+    <linearGradient id="govardhan-sky" x1="900" y1="0" x2="900" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#142C58"/>
+      <stop offset=".58" stop-color="#416F8A"/>
+      <stop offset="1" stop-color="#E8A45E"/>
+    </linearGradient>
+    <linearGradient id="govardhan-hill" x1="1190" y1="330" x2="1570" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A9C96B"/>
+      <stop offset=".55" stop-color="#548453"/>
+      <stop offset="1" stop-color="#2B5B4C"/>
+    </linearGradient>
+    <linearGradient id="govardhan-cloth" x1="1435" y1="335" x2="1535" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFE28A"/>
+      <stop offset="1" stop-color="#E68B37"/>
+    </linearGradient>
+    <radialGradient id="govardhan-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 300 -430 0 1440 460)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD277" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#FFD277" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path fill="url(#govardhan-sky)" d="M0 0h1800v800H0z"/>
+  <path fill="url(#govardhan-glow)" d="M0 0h1800v800H0z"/>
+  <g fill="#E8F0E7" opacity=".8">
+    <path d="M1040 170c15-46 78-57 111-21 32-32 89-10 87 36 42 13 40 66-4 74h-172c-54-4-67-58-22-89Z"/>
+    <path d="M1530 128c14-35 60-43 86-17 25-26 71-9 70 28 34 10 32 52-3 59h-137c-44-3-54-46-16-70Z"/>
+  </g>
+  <g stroke="#C4DCE1" stroke-width="5" stroke-linecap="round" opacity=".55">
+    <path d="m1080 302-18 46m74-40-18 47m92-44-18 47m108-52-18 46m90-34-18 47m109-51-18 46"/>
+  </g>
+  <circle cx="1630" cy="240" r="106" fill="#FFD47C" opacity=".9"/>
+  <circle cx="1630" cy="240" r="146" stroke="#FFE5A2" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M0 650c180-22 337-55 523-25 204 33 333-2 512-27 188-27 369 45 765 6v196H0V650Z" fill="#263F39"/>
+  <path d="M884 610c114-104 181-221 305-300 102-65 217-78 318-11 84 55 146 128 293 154v347H853V610Z" fill="url(#govardhan-hill)"/>
+  <path d="M1080 462c92-39 145-105 239-130 110-29 193 38 271 104 48 41 117 74 203 93-153-6-222-57-303-100-100-54-167-58-245-20-54 26-96 67-165 92Z" fill="#D1D98A" opacity=".72"/>
+  <g fill="#D8DE92" opacity=".82">
+    <circle cx="1160" cy="464" r="11"/><circle cx="1225" cy="423" r="8"/><circle cx="1303" cy="390" r="10"/>
+    <circle cx="1408" cy="371" r="8"/><circle cx="1518" cy="406" r="10"/><circle cx="1600" cy="452" r="9"/>
+    <circle cx="1110" cy="526" r="8"/><circle cx="1326" cy="472" r="8"/><circle cx="1482" cy="495" r="11"/>
+  </g>
+  <path d="M1504 339c-19-48-2-88 21-119 23 37 53 62 38 109-8 22-24 39-41 47-8-7-14-20-18-37Z" fill="#FFE789"/>
+  <path d="M1532 385c-5 41-4 77 5 113m-4-79-39-29m42 45 38-32" stroke="#F1C373" stroke-width="15" stroke-linecap="round"/>
+  <path d="M1492 455c24-22 63-24 90 2l25 90-121 2 6-94Z" fill="url(#govardhan-cloth)"/>
+  <path d="M1494 470c-42-10-73-28-97-55" stroke="#F1C373" stroke-width="13" stroke-linecap="round"/>
+  <path d="M1355 415c-16-17-33-19-49-9l-5 47c15 11 35 9 50-2l14-17-10-19Z" fill="#F4E6C6"/>
+  <path d="M1306 417h-30m31 15-23 4" stroke="#855A43" stroke-width="5" stroke-linecap="round"/>
+  <g fill="#1D3934">
+    <path d="M0 590h120v210H0zM30 540h62v50H30zM46 497h30l16 43H30l16-43Zm1610 44h160v259h-160zM1641 494h98v50h-98zM1660 450h59l20 44h-98l19-44Z"/>
+  </g>
+  <g fill="#FFDC88">
+    <path d="M48 568h12v17H48zM48 618h12v17H48zM1678 526h14v18h-14zM1726 526h14v18h-14z"/>
+    <circle cx="1450" cy="695" r="5"/><circle cx="1530" cy="740" r="4"/><circle cx="1300" cy="713" r="4"/>
+  </g>
+  <path d="M1130 738c-16-31-10-55 8-76 6 25 14 33 16 51 13-19 25-31 44-42-4 25 1 41 17 64l-85 3Zm424 11c-12-24-8-43 6-59 5 20 11 26 13 40 10-15 19-24 34-33-3 20 1 32 13 50l-66 2Z" fill="#FFC65E"/>
+</svg>

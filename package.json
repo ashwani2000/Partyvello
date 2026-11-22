@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "concurrently \"npm --prefix client run dev -- --host\" \"npm --prefix server run dev\"",
+    "dev": "concurrently \"npm --prefix server run dev\" \"npm --prefix client run dev:wait\"",
     "build": "npm --prefix client run build",
     "start": "npm --prefix server run start"
   },

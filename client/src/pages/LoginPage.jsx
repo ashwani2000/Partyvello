@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { submitAuthRequest } from '../api/auth';
@@ -16,6 +16,7 @@ export default function LoginPage() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [form, setForm] = useState({ email: '', password: '' });
   const { setAuthenticatedUser } = useApp();
+  const location = useLocation();
   const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
@@ -30,7 +31,12 @@ export default function LoginPage() {
       const result = await submitAuthRequest('login', { ...form, portal: selectedRole });
       setAuthenticatedUser(result.user, result.token);
       const destination = result.user.role === 'wholesaler' ? '/wholesaler/dashboard' : '/retailer/dashboard';
-      navigate(destination);
+      const returnPath = location.state?.from;
+      navigate(
+        typeof returnPath === 'string' && returnPath.startsWith('/') && !returnPath.startsWith('//')
+          ? returnPath
+          : destination,
+      );
     } catch (requestError) {
       setError(requestError.message);
     } finally {

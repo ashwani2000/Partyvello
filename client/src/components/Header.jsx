@@ -1,4 +1,4 @@
-import { ChevronDown, LogOut, Menu, ShoppingCart, UserRound, X } from 'lucide-react';
+import { ChevronDown, LogOut, Menu, Moon, ShoppingCart, Sun, UserRound, X } from 'lucide-react';
 import { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
@@ -15,7 +15,7 @@ const productLinks = [
   { label: 'Return Gifts & Accessories', to: '/products/return-gifts-accessories' },
 ];
 
-export default function Header() {
+export default function Header({ theme, onThemeToggle }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const { cartCount, user, logoutUser } = useApp();
@@ -84,6 +84,18 @@ export default function Header() {
         </nav>
 
         <div className="header-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-pressed={theme === 'dark'}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            onClick={onThemeToggle}
+          >
+            {theme === 'dark' ? <Sun size={18} aria-hidden="true" /> : <Moon size={18} aria-hidden="true" />}
+            <span className="theme-toggle-label">{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+
           <Link to="/cart" className="cart-button" aria-label="Shopping cart">
             <ShoppingCart size={18} />
             <span>{cartCount}</span>

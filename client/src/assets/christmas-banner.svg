@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 800" fill="none">
+  <defs>
+    <linearGradient id="christmas-sky" x1="900" y1="0" x2="900" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#092B3C"/>
+      <stop offset=".58" stop-color="#14504B"/>
+      <stop offset="1" stop-color="#1C3439"/>
+    </linearGradient>
+    <radialGradient id="christmas-glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 410 -480 0 1435 455)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3C76A" stop-opacity=".42"/>
+      <stop offset="1" stop-color="#F3C76A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="christmas-tree" x1="1300" y1="180" x2="1640" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#28765C"/>
+      <stop offset="1" stop-color="#0D493F"/>
+    </linearGradient>
+    <linearGradient id="christmas-gift" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#E95D5D"/>
+      <stop offset="1" stop-color="#A92749"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#christmas-sky)" d="M0 0h1800v800H0z"/>
+  <path fill="url(#christmas-glow)" d="M0 0h1800v800H0z"/>
+  <circle cx="1580" cy="142" r="64" fill="#FFF2CC" opacity=".92"/>
+  <circle cx="1600" cy="125" r="62" fill="#164C4C"/>
+  <g fill="#FFF5D6">
+    <circle cx="1035" cy="94" r="3"/><circle cx="1176" cy="176" r="4"/><circle cx="1310" cy="88" r="3"/>
+    <circle cx="1720" cy="250" r="4"/><circle cx="1095" cy="300" r="3"/><circle cx="1660" cy="344" r="3"/>
+    <circle cx="1234" cy="260" r="2"/><circle cx="1480" cy="82" r="3"/><circle cx="1750" cy="430" r="3"/>
+  </g>
+  <g stroke="#D8F3F0" stroke-width="3" stroke-linecap="round" opacity=".68">
+    <path d="M1120 205v22m-11-11h22m-18-8 16 16m0-16-16 16"/>
+    <path d="M1710 360v24m-12-12h24m-20-9 18 18m0-18-18 18"/>
+    <path d="M1262 126v18m-9-9h18m-15-7 14 14m0-14-14 14"/>
+  </g>
+  <path d="M0 675c250-44 438 12 673-12 223-23 390-4 580 20 192 24 341 1 547-23v140H0V675Z" fill="#C5E5D9"/>
+  <path d="M0 717c266-24 488 24 751 1 222-19 425-4 630 19 153 17 285 3 419-10v73H0v-83Z" fill="#E8F2E5"/>
+  <g transform="translate(1270 166)">
+    <path d="m205 0 47 93h-28l76 107h-38l100 133h-75l130 166H-7l130-166H48l100-133h-38l76-107h-28l47-93Z" fill="url(#christmas-tree)"/>
+    <path d="M205 474v142m-46 0h92" stroke="#8A5A3D" stroke-width="32" stroke-linecap="round"/>
+    <path d="M115 315c69 38 116 40 180 5m-235 86c98 43 190 44 294-5m-372 95c126 42 273 48 432-7" stroke="#F2C76A" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+    <g fill="#F5D46F" stroke="#FFF0B7" stroke-width="3">
+      <circle cx="205" cy="72" r="13"/><circle cx="158" cy="190" r="12"/><circle cx="258" cy="224" r="12"/>
+      <circle cx="97" cy="337" r="13"/><circle cx="318" cy="363" r="13"/><circle cx="55" cy="475" r="13"/>
+      <circle cx="200" cy="439" r="13"/><circle cx="356" cy="476" r="13"/>
+    </g>
+    <g fill="#E76B68" stroke="#FFD7A1" stroke-width="3">
+      <circle cx="227" cy="152" r="11"/><circle cx="104" cy="252" r="11"/><circle cx="284" cy="298" r="11"/>
+      <circle cx="153" cy="382" r="11"/><circle cx="302" cy="430" r="11"/>
+    </g>
+    <path d="m205-29 11 25 27 2-21 17 7 26-24-14-24 14 7-26-21-17 27-2 11-25Z" fill="#FFD978" stroke="#FFF1B6" stroke-width="4"/>
+  </g>
+  <g transform="translate(1190 625)">
+    <path d="M18 45h165l-12 112H30L18 45Z" fill="url(#christmas-gift)" stroke="#FFD8A3" stroke-width="5"/>
+    <path d="M7 35h188v29H7z" fill="#F47B70"/><path d="M92 35h24v122H92z" fill="#F4D276"/>
+    <path d="M101 35c-42-7-51-40-26-48 18-6 28 17 26 48Zm7 0c42-7 51-40 26-48-18-6-28 17-26 48Z" fill="#F4D276"/>
+    <path d="M216 78h121l-10 82H226l-10-82Z" fill="#268D79" stroke="#D8F3D0" stroke-width="5"/>
+    <path d="M208 68h138v25H208z" fill="#49AD8B"/><path d="M269 68h18v92h-18z" fill="#F4D276"/>
+  </g>
+  <g fill="#F7FFFF" opacity=".9">
+    <circle cx="1120" cy="650" r="4"/><circle cx="1500" cy="701" r="5"/><circle cx="1704" cy="614" r="4"/>
+    <circle cx="1052" cy="744" r="3"/><circle cx="1782" cy="735" r="5"/><circle cx="1457" cy="760" r="3"/>
+  </g>
+</svg>

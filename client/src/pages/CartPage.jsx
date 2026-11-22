@@ -1,9 +1,12 @@
 import { Minus, Plus, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
+import { calculateShippingAmount, SHIPPING_RATE_PERCENT } from '../utils/pricing';
 
 export default function CartPage() {
   const { cart, removeFromCart, updateCartItem, subtotal } = useApp();
+  const shipping = calculateShippingAmount(subtotal);
+  const estimatedTotal = subtotal + shipping;
 
   if (cart.length === 0) {
     return (
@@ -51,8 +54,8 @@ export default function CartPage() {
         <aside className="summary-card">
           <h3>Order summary</h3>
           <div className="summary-row"><span>Subtotal</span><strong>₹{subtotal}</strong></div>
-          <div className="summary-row"><span>Shipping</span><strong>₹0</strong></div>
-          <div className="summary-row total"><span>Total</span><strong>₹{subtotal}</strong></div>
+          <div className="summary-row"><span>Shipping ({SHIPPING_RATE_PERCENT}%)</span><strong>₹{shipping.toFixed(2)}</strong></div>
+          <div className="summary-row total"><span>Estimated total (before GST)</span><strong>₹{estimatedTotal.toFixed(2)}</strong></div>
           <Link to="/checkout" className="primary-btn full-width">Proceed to checkout</Link>
         </aside>
       </div>

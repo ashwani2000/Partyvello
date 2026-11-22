@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { submitAuthRequest } from '../api/auth';
 
@@ -25,6 +25,7 @@ export default function RegisterPage() {
     gstin: '',
   });
   const { setAuthenticatedUser } = useApp();
+  const location = useLocation();
   const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
@@ -53,7 +54,13 @@ export default function RegisterPage() {
         gstin: form.gstin,
       });
       setAuthenticatedUser(result.user, result.token);
-      navigate(role === 'wholesaler' ? '/wholesaler/dashboard' : '/retailer/dashboard');
+      const destination = role === 'wholesaler' ? '/wholesaler/dashboard' : '/retailer/dashboard';
+      const returnPath = location.state?.from;
+      navigate(
+        typeof returnPath === 'string' && returnPath.startsWith('/') && !returnPath.startsWith('//')
+          ? returnPath
+          : destination,
+      );
     } catch (requestError) {
       setError(requestError.message);
     } finally {

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import BudgetLinks from '../components/BudgetLinks';
 import DiwaliSaleCard from '../components/DiwaliSaleCard';
 import ProductCard from '../components/ProductCard';
-import NavratriSlider from '../components/NavratriSlider';
+import FestivalSlider from '../components/FestivalSlider';
 import { useApp } from '../context/AppContext';
 
 const reasons = [
@@ -72,7 +72,7 @@ export default function HomePage() {
 
   return (
     <div className="page-block">
-      <NavratriSlider />
+      <FestivalSlider />
 
       <div className="container"><BudgetLinks excludedAmounts={[9]} /></div>
 

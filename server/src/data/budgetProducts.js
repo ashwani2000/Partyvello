@@ -1,3 +1,21 @@
+export const balloonImagePaths = [
+  '/images/Balloons/Glossy Pink Balloon Bouquet.png',
+  '/images/Balloons/Glossy Blue Balloon Bouquet.png',
+  '/images/Balloons/Metallic Red Balloons 10-Inch Showcase.png',
+  '/images/Balloons/Glossy Orange Balloon Bouquet.png',
+  '/images/Balloons/Glossy Black Balloon Bouquet.png',
+  '/images/Balloons/Glossy Blue Balloon Cluster.png',
+  '/images/Balloons/Glossy Emerald Green Balloon Bouquet.png',
+  '/images/Balloons/Glossy Emerald Green Balloon Heap.png',
+  '/images/Balloons/Glossy Fuchsia Deflated Balloon Pile.png',
+  '/images/Balloons/Glossy Pile of Black Balloons.png',
+  '/images/Balloons/Glossy Red Balloon Bouquet.png',
+  '/images/Balloons/Glossy Red Deflated Balloon Pile.png',
+  '/images/Balloons/Glossy Sky Blue Balloon Bouquet.png',
+  '/images/Balloons/Glossy White Balloon Bouquet.png',
+  '/images/Balloons/Heap of Glossy Blue Balloons.png',
+];
+
 const budgetTiers = [
   
   {
@@ -5,7 +23,14 @@ const budgetTiers = [
     minimumPrice: 9,
     category: 'Tableware',
     image: '/images/Blue-HBD.png',
-    names: ['Happy Birthday Banner'],
+    names: [
+      'Happy Birthday Banner',
+      'Birthday Thank-You Sticker Sheet',
+      'Mini Paper Party Hat',
+      'Colorful Birthday Candle',
+      'Confetti Favor Packet',
+      'Mini Paper Cup',
+    ],
   },
  
   {
@@ -32,7 +57,16 @@ const budgetTiers = [
     amount: 49,
     minimumPrice: 29,
     category: 'Balloons',
-    image: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[4],
+    names: [
+      'Pastel Balloon Trio',
+    ],
+  },
+  {
+    amount: 49,
+    minimumPrice: 29,
+    category: 'Balloons',
+    images: balloonImagePaths.slice(5),
     names: [
       'Pastel Balloon Trio', 'Metallic Balloon Bouquet', 'Mini Balloon Garland Pack', 'Birthday Balloon Banner',
       'Number Balloon Decoration', 'Confetti Balloon Bundle', 'Balloon Knotter Tool', 'Balloon Ribbon Set',
@@ -91,7 +125,7 @@ export const budgetProducts = budgetTiers.flatMap((tier, tierIndex) => {
       description: `${name} for birthdays, party tables, and cheerful celebrations.`,
       stock: 12 + itemIndex,
       rating: 4.3 + (itemIndex % 7) / 10,
-      image: tier.image,
+      image: tier.images ? tier.images[itemIndex] : tier.image,
       budgetAmount: tier.amount,
       available: true,
     };

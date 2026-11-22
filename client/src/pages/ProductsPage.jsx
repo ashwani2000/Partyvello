@@ -1,8 +1,14 @@
 import { ChevronLeft, ChevronRight, Filter } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
 import { useApp } from '../context/AppContext';
+import {
+  balloonColorGroups,
+  balloonImagePaths,
+  getBalloonColorGroupForImage,
+  getBalloonProductPresentation,
+} from '../data/products';
 
 const categoryMap = {
   decorations: 'Decorations',
@@ -154,12 +160,44 @@ const buildBalloonVariantProducts = (selectedFilter) => {
       description: `Balloon collection for ${selectedFilter === 'all' ? 'party styling' : selectedFilter.toLowerCase()} designs and festive decor.`,
       stock: 12 + (index % 16),
       rating: 4.3 + ((index % 5) * 0.1),
-      image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
+      image: balloonImagePaths[index % balloonImagePaths.length],
+      images: Array.from({ length: 3 }, (_, imageIndex) =>
+        balloonImagePaths[(index + imageIndex) % balloonImagePaths.length],
+      ),
       featured: index % 3 === 0,
       availability: 'In Stock',
     };
   });
 };
+
+const buildBalloonColorProducts = (products) =>
+  balloonColorGroups.map((group, index) => {
+    const mainImage = group.images[0];
+    const representative = products.find(
+      (product) =>
+        product.category === 'Balloons'
+        && getBalloonColorGroupForImage(product.image) === group,
+    );
+
+    const colorProduct = representative
+      ? { ...representative, image: mainImage, images: group.images }
+      : {
+          id: `balloon-color-${group.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`,
+          name: group.title,
+          sku: `BAL-COLOR-${group.name.replace(/\s+balloons?$/i, '').toUpperCase().replace(/[^A-Z0-9]+/g, '-')}`,
+          category: 'Balloons',
+          price: 599 + index * 50,
+          wholesalePrice: 449 + index * 35,
+          description: group.description,
+          stock: 18 + index,
+          rating: 4.5 + (index % 4) / 10,
+          image: mainImage,
+          images: group.images,
+          availability: 'In Stock',
+        };
+
+    return getBalloonProductPresentation(colorProduct);
+  });
 
 const buildHbdBannerVariantProducts = (selectedFilter) => {
   const baseNames = [
@@ -250,6 +288,7 @@ const buildRibbonProducts = (category, selectedFilter) => {
 
 export default function ProductsPage() {
   const { products } = useApp();
+  const navigate = useNavigate();
   const { categorySlug } = useParams();
   const [searchParams] = useSearchParams();
   const queryCategory = searchParams.get('category');
@@ -264,6 +303,18 @@ export default function ProductsPage() {
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [sort, setSort] = useState('popular');
   const [productsPerPage, setProductsPerPage] = useState(12);
+
+  const handleCategoryChange = (nextCategory) => {
+    const nextSearchParams = new URLSearchParams(searchParams);
+    if (nextCategory === 'all') {
+      nextSearchParams.delete('category');
+    } else {
+      nextSearchParams.set('category', nextCategory);
+    }
+
+    const query = nextSearchParams.toString();
+    navigate(`/products${query ? `?${query}` : ''}`, { replace: true });
+  };
 
   useEffect(() => {
     setCategory(categorySlug ? categoryMap[categorySlug] || 'all' : queryCategory || 'all');
@@ -293,6 +344,10 @@ export default function ProductsPage() {
     let list = [...products];
 
     if (category === 'Balloons') {
+      if (selectedBalloonFilter === 'all') {
+        return buildBalloonColorProducts(products);
+      }
+
       const balloonProducts = buildBalloonVariantProducts(selectedBalloonFilter);
       list = balloonProducts;
 
@@ -436,7 +491,7 @@ export default function ProductsPage() {
           aria-label="Search by name"
         />
 
-        <select value={category} onChange={(event) => setCategory(event.target.value)}>
+        <select value={category} onChange={(event) => handleCategoryChange(event.target.value)}>
           <option value="all">All categories</option>
           {curatedCollectionItems.map((item) => (
             <option key={item} value={item}>{item}</option>

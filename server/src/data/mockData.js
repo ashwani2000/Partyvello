@@ -1,3 +1,5 @@
+import { balloonImagePaths } from './budgetProducts.js';
+
 export const demoUsers = [
   {
     id: 'admin-1',
@@ -41,7 +43,7 @@ export const demoProducts = [
     description: 'A premium balloon pack with metallic pink and gold accents for birthday celebrations.',
     stock: 24,
     rating: 4.8,
-    image: 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[0],
     featured: true,
     available: true,
   },
@@ -123,7 +125,7 @@ export const demoProducts = [
     description: 'Soft pastel balloons and garland accessories for a colorful birthday backdrop.',
     stock: 21,
     rating: 4.7,
-    image: 'https://images.unsplash.com/photo-1507504031003-b417219a0fde?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[1],
     available: true,
   },
   {
@@ -136,7 +138,7 @@ export const demoProducts = [
     description: 'Shimmering number balloons to make milestone birthdays stand out.',
     stock: 34,
     rating: 4.6,
-    image: 'https://images.unsplash.com/photo-1527529482837-4698179dc6ce?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[2],
     available: true,
   },
   {
@@ -279,7 +281,7 @@ export const demoProducts = [
     description: 'A cheerful mix of confetti and solid-color balloons for birthday celebrations.',
     stock: 25,
     rating: 4.7,
-    image: 'https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=900&q=80',
+    image: balloonImagePaths[3],
     available: true,
   },
   {

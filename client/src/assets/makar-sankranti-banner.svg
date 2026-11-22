@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 800" fill="none">
+  <defs>
+    <linearGradient id="sankranti-sky" x1="900" y1="0" x2="900" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#438BB1"/>
+      <stop offset=".54" stop-color="#F0B66C"/>
+      <stop offset="1" stop-color="#F28C55"/>
+    </linearGradient>
+    <radialGradient id="sankranti-sun" cx="0" cy="0" r="1" gradientTransform="matrix(0 175 -175 0 1530 222)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF6C2"/>
+      <stop offset="1" stop-color="#FFD277" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sankranti-kite" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#FF5D6C"/>
+      <stop offset="1" stop-color="#B92572"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sankranti-sky)" d="M0 0h1800v800H0z"/>
+  <circle cx="1530" cy="222" r="175" fill="url(#sankranti-sun)"/>
+  <circle cx="1530" cy="222" r="79" fill="#FFE09A"/>
+  <g fill="#FFF5D7" opacity=".55">
+    <path d="M1040 167c17-34 61-39 84-12 22-22 60-10 64 21 28 9 24 43-5 48h-126c-37-4-46-35-17-57Z"/>
+    <path d="M1548 382c12-25 45-29 62-9 16-16 45-7 48 16 20 7 17 32-4 36h-94c-28-3-34-26-12-43Z"/>
+  </g>
+  <path d="M0 586c209-45 363-9 542 14 171 21 357-15 513-55 170-43 290-16 745 45v210H0V586Z" fill="#A9544D" opacity=".5"/>
+  <path d="M0 654c228-41 419 21 605-2 216-27 393-3 576 18 199 23 386-7 619-31v161H0V654Z" fill="#644B55"/>
+  <g stroke="#FFE7B0" stroke-width="4" stroke-linecap="round" opacity=".8">
+    <path d="M1340 262c-12 98-78 116-26 205 39 68-4 83-32 113"/>
+    <path d="M1655 310c-26 82 37 112 6 177-19 39 9 57 29 74"/>
+    <path d="M1120 330c36 61-11 83 21 136 20 34-3 46-17 62"/>
+  </g>
+  <g transform="translate(1348 110)">
+    <path d="m0 0 89 92-89 126-89-126L0 0Z" fill="url(#sankranti-kite)" stroke="#FFE8BE" stroke-width="7"/>
+    <path d="M0 0v218m-89-126h178m-89 0-58 82m58-82 58 82" stroke="#FFE8BE" stroke-width="5"/>
+    <path d="m0 218-18 24 31 16-18 24 31 16-18 24" stroke="#FFE5B4" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1650 333) rotate(9)">
+    <path d="m0-91 71 75L0 91l-71-107L0-91Z" fill="#42A6A7" stroke="#E3FFD9" stroke-width="7"/>
+    <path d="M0-91v182m-71-107H71m-71 0 45 68m-45-68-45 68" stroke="#E3FFD9" stroke-width="5"/>
+    <path d="m0 91-16 23 29 16-17 23 28 16-16 23" stroke="#E3FFD9" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(1110 364) rotate(-8)">
+    <path d="m0-73 59 61-59 86-59-86L0-73Z" fill="#F5C84F" stroke="#FFF1BE" stroke-width="6"/>
+    <path d="M0-73v147m-59-86h118" stroke="#FFF1BE" stroke-width="4"/>
+    <path d="m0 74-13 18 23 13-13 18 23 13-13 18" stroke="#FFF1BE" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <g fill="#4B394B">
+    <path d="M0 569h134v231H0zM28 522h77v47H28zM45 477h43l17 45H28l17-45Z"/>
+    <path d="M1648 580h152v220h-152zM1677 530h94v50h-94zM1696 484h56l19 46h-94l19-46Z"/>
+    <path d="M1195 633h98v167h-98zM1218 596h52v37h-52z"/>
+  </g>
+  <g fill="#FFD98C">
+    <path d="M44 546h12v15H44zM93 546h12v15H93zM1682 555h13v17h-13zM1732 555h13v17h-13z"/>
+    <circle cx="1400" cy="698" r="5"/><circle cx="1518" cy="748" r="4"/><circle cx="1330" cy="760" r="3"/>
+  </g>
+  <path d="m1200 150 7 17 18 2-14 11 4 17-15-9-15 9 4-17-14-11 18-2 7-17Z" fill="#FFF0B6"/>
+  <path d="m1738 115 6 14 15 1-11 10 3 15-13-8-13 8 3-15-11-10 15-1 6-14Z" fill="#FFF0B6"/>
+</svg>

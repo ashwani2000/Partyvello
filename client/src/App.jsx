@@ -11,6 +11,7 @@ import CheckoutPage from './pages/CheckoutPage';
 import ContactPage from './pages/ContactPage';
 import DealsPage from './pages/DealsPage';
 import HomePage from './pages/HomePage';
+import InvoicePage from './pages/InvoicePage';
 import LoginPage from './pages/LoginPage';
 import MePage from './pages/MePage';
 import NotFoundPage from './pages/NotFoundPage';
@@ -38,6 +39,7 @@ function App() {
             <Route path="/register" element={<RegisterPage />} />
             <Route path="/cart" element={<CartPage />} />
             <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/orders/:orderId/invoice" element={<InvoicePage />} />
             <Route path="/products" element={<ProductsPage />} />
             <Route path="/products/:categorySlug" element={<ProductsPage />} />
             <Route path="/product/:id" element={<ProductDetailPage />} />

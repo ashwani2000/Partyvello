@@ -71,13 +71,20 @@ test('admin can create a product through protected admin API', async () => {
   assert.equal(createResponse.body.product.image, 'data:image/png;base64,aGVsbG8=');
 
   const productId = createResponse.body.product.id;
+  const replacementImage = 'data:image/webp;base64,bmV3LWltYWdl';
   const updateResponse = await request(app)
     .put(`/api/admin/products/${productId}`)
     .set('Authorization', `Bearer ${loginResponse.body.token}`)
-    .send({ price: 699, wholesalePrice: 499, stock: 20 })
+    .send({ price: 699, wholesalePrice: 499, stock: 20, image: replacementImage })
     .expect(200);
   assert.equal(updateResponse.body.product.price, 699);
   assert.equal(updateResponse.body.product.stock, 20);
+  assert.equal(updateResponse.body.product.image, replacementImage);
+
+  const productResponse = await request(app)
+    .get(`/api/products/${productId}`)
+    .expect(200);
+  assert.equal(productResponse.body.product.image, replacementImage);
 
   await request(app)
     .delete(`/api/admin/products/${productId}`)
