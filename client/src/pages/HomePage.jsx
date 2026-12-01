@@ -259,27 +259,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="container section-block bright-panel">
-        <div className="two-column-panel">
-          <div>
-            <span className="eyebrow">Retailer & wholesaler</span>
-            <h2>Built for everyday shoppers and bulk buyers</h2>
-            <p>
-              Unlock better pricing, quick reorder workflows, and personalized support when you partner with us for larger celebrations and repeat orders.
-            </p>
-          </div>
-          <div className="panel-actions">
-            <Link to="/login?role=retailer" className="secondary-btn">
-              Retailer Login
-            </Link>
-            <Link to="/login?role=wholesaler" className="primary-btn">
-              Wholesaler Login
-            </Link>
-            <Link to="/register" className="text-link">Become a Wholesale Partner</Link>
-          </div>
-        </div>
-      </section>
-
       <section className="container section-block promo-banner">
         <div>
           <span className="eyebrow">Seasonal offer</span>
