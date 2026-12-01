@@ -3493,7 +3493,7 @@ textarea {
     max-width: 100%;
     aspect-ratio: 1;
     border: 1px solid #eee8f5;
-    border-radius: 16px;
+    border-radius: 50%;
     background: #f7f1ff;
     object-fit: cover;
   }
