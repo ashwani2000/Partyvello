@@ -8,6 +8,7 @@ import BottomNav from './BottomNav';
 export default function Layout() {
   const location = useLocation();
   const navigationType = useNavigationType();
+  const isProductsPage = location.pathname === '/products' || location.pathname.startsWith('/products/');
   const [theme, setTheme] = useState(() =>
     localStorage.getItem('party-vello-theme') === 'dark' ? 'dark' : 'light',
   );
@@ -24,7 +25,7 @@ export default function Layout() {
   }, [theme]);
 
   return (
-    <div className={`app-shell${theme === 'dark' ? ' theme-dark' : ''}`}>
+    <div className={`app-shell${theme === 'dark' ? ' theme-dark' : ''}${isProductsPage ? ' products-catalog-shell' : ''}`}>
       <Header
         theme={theme}
         onThemeToggle={() => setTheme((currentTheme) => (currentTheme === 'dark' ? 'light' : 'dark'))}

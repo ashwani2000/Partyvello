@@ -1,4 +1,4 @@
-import { ChevronLeft, ChevronRight, Filter } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Filter, Grid2X2, Package } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
@@ -27,6 +27,21 @@ const curatedCollectionItems = [
   'Ribbens',
   'Anniversary',
 ];
+
+const categoryImageFallbacks = {
+  'HBD Banner': 'Decorations',
+  Crown: 'Accessories',
+  Candles: 'Cake Toppers',
+  'Poppers & Snow Spray': 'Decorations',
+  Tape: 'Accessories',
+  Curtains: 'Decorations',
+  'Arch Strip': 'Balloons',
+  Ribbens: 'Return Gifts',
+  Anniversary: 'Cake Toppers',
+};
+
+const mobileProductPageSizes = [20, 40, 60];
+const desktopProductPageSizes = [12, 15, 18, 21];
 
 const buildCuratedCollectionProducts = (item) => Array.from({ length: 15 }, (_, index) => {
   const title = `${item} ${index + 1}`;
@@ -302,7 +317,29 @@ export default function ProductsPage() {
   const [selectedRibbonFilter, setSelectedRibbonFilter] = useState('all');
   const [showMobileFilters, setShowMobileFilters] = useState(false);
   const [sort, setSort] = useState('popular');
-  const [productsPerPage, setProductsPerPage] = useState(12);
+  const [isMobileViewport, setIsMobileViewport] = useState(() =>
+    window.matchMedia('(max-width: 640px)').matches,
+  );
+  const [productsPerPage, setProductsPerPage] = useState(() => isMobileViewport ? 20 : 12);
+
+  useEffect(() => {
+    const mobileViewport = window.matchMedia('(max-width: 640px)');
+    const updatePageSizeOptions = (event) => {
+      setIsMobileViewport(event.matches);
+      setProductsPerPage((currentPageSize) => {
+        const availablePageSizes = event.matches ? mobileProductPageSizes : desktopProductPageSizes;
+
+        if (availablePageSizes.includes(currentPageSize)) {
+          return currentPageSize;
+        }
+
+        return event.matches ? 20 : 12;
+      });
+    };
+
+    mobileViewport.addEventListener('change', updatePageSizeOptions);
+    return () => mobileViewport.removeEventListener('change', updatePageSizeOptions);
+  }, []);
 
   const handleCategoryChange = (nextCategory) => {
     const nextSearchParams = new URLSearchParams(searchParams);
@@ -430,7 +467,11 @@ export default function ProductsPage() {
   const goToPage = (page) => {
     setPageState({ page, products: filteredProducts, pageSize: productsPerPage });
   };
-  const categoryHeading = category === 'Tableware' ? 'Party Supply' : category;
+  const categoryHeading = category === 'all'
+    ? 'All categories'
+    : category === 'Tableware'
+      ? 'Party Supply'
+      : category;
   const showCategoryFilters = category === 'Balloons'
     || category === 'HBD Banner'
     || category === 'Tape'
@@ -465,6 +506,21 @@ export default function ProductsPage() {
         : category === 'Ribbens'
           ? 'Ribbon styles'
           : 'Anniversary styles';
+  const categoryOptions = [...new Set([
+    ...curatedCollectionItems,
+    ...products.map((product) => product.category).filter(Boolean),
+  ])];
+  const categorySidebarItems = categoryOptions.map((name) => {
+    const categoryProduct = products.find(
+      (product) => product.category?.toLowerCase() === name.toLowerCase() && product.image,
+    );
+    const fallbackCategory = categoryImageFallbacks[name];
+    const fallbackProduct = fallbackCategory && products.find(
+      (product) => product.category?.toLowerCase() === fallbackCategory.toLowerCase() && product.image,
+    );
+
+    return { name, image: categoryProduct?.image || fallbackProduct?.image };
+  });
 
   return (
     <div className="container page-block content-page">
@@ -482,125 +538,154 @@ export default function ProductsPage() {
         <Link to="/" className="secondary-btn small-btn">Back home</Link>
       </div>
 
-      <div className="filters-card products-filters-card">
-        <input
-          type="search"
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-          placeholder="Search by name"
-          aria-label="Search by name"
-        />
-
-        <select value={category} onChange={(event) => handleCategoryChange(event.target.value)}>
-          <option value="all">All categories</option>
-          {curatedCollectionItems.map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-          {[...new Set(products.map((item) => item.category))].map((item) => (
-            <option key={item} value={item}>{item}</option>
-          ))}
-        </select>
-
-        <select value={sort} onChange={(event) => setSort(event.target.value)}>
-          <option value="popular">Popularity</option>
-          <option value="price-low">Price: low to high</option>
-          <option value="price-high">Price: high to low</option>
-          <option value="newest">Newest</option>
-        </select>
-      </div>
-
-      {showCategoryFilters && (
-        <div className="balloon-filters-panel">
-          <div className="balloon-filters-header">
-            <span className="eyebrow">{categoryFilterLabel}</span>
+      <div className="products-catalog-layout">
+        <nav className="products-category-sidebar" aria-label="Browse product categories">
+          <button
+            type="button"
+            className={`products-category-option ${category === 'all' ? 'active' : ''}`}
+            aria-pressed={category === 'all'}
+            onClick={() => handleCategoryChange('all')}
+          >
+            <span className="products-category-option-icon"><Grid2X2 size={18} aria-hidden="true" /></span>
+            All categories
+          </button>
+          {categorySidebarItems.map(({ name, image }) => (
             <button
+              key={name}
               type="button"
-              className="mobile-filter-trigger"
-              onClick={() => setShowMobileFilters((open) => !open)}
-              aria-label={`Toggle ${categoryFilterLabel.toLowerCase()} filters`}
-              aria-expanded={showMobileFilters}
+              className={`products-category-option ${category === name ? 'active' : ''}`}
+              aria-pressed={category === name}
+              onClick={() => handleCategoryChange(name)}
             >
-              <Filter size={16} />
+              {image ? (
+                <img src={image} alt="" className="products-category-option-image" />
+              ) : (
+                <span className="products-category-option-icon"><Package size={18} aria-hidden="true" /></span>
+              )}
+              <span>{name}</span>
             </button>
-          </div>
+          ))}
+        </nav>
 
-          <div className={`balloon-filter-wrap ${showMobileFilters ? 'open' : ''}`}>
-            <button
-              type="button"
-              className={`balloon-filter-chip ${selectedCategoryFilter === 'all' ? 'active' : ''}`}
-              onClick={() => {
-                setSelectedCategoryFilter('all');
-                setShowMobileFilters(false);
-              }}
-            >
-              All
-            </button>
-            {categoryFilterOptions.map((item) => (
-              <button
-                key={item}
-                type="button"
-                className={`balloon-filter-chip ${selectedCategoryFilter === item ? 'active' : ''}`}
-                onClick={() => {
-                  setSelectedCategoryFilter(item);
-                  setShowMobileFilters(false);
-                }}
-              >
-                {item}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
+        <div className="products-catalog-content">
+          <div className="filters-card products-filters-card">
+            <input
+              type="search"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Search by name"
+              aria-label="Search by name"
+            />
 
-      <div className="product-grid three-col products-page-grid">
-        {visibleProducts.map((product) => (
-          <ProductCard key={product.id} product={product} catalogListing />
-        ))}
-      </div>
-
-      {filteredProducts.length === 0 && <p className="empty-state">No products match the selected filters.</p>}
-
-      {filteredProducts.length > 0 && (
-        <div className="products-pagination" aria-label="Product pagination">
-          <p className="products-pagination-count">
-            Showing {firstVisibleProduct}–{lastVisibleProduct} of {filteredProducts.length} products
-          </p>
-          <label className="products-page-size">
-            <span>Products per page</span>
-            <select
-              value={productsPerPage}
-              onChange={(event) => setProductsPerPage(Number(event.target.value))}
-            >
-              {[12, 15, 18, 21].map((pageSize) => (
-                <option key={pageSize} value={pageSize}>{pageSize}</option>
+            <select value={category} onChange={(event) => handleCategoryChange(event.target.value)}>
+              <option value="all">All categories</option>
+              {categoryOptions.map((item) => (
+                <option key={item} value={item}>{item}</option>
               ))}
             </select>
-          </label>
-          <div className="products-pagination-controls">
-            <button
-              type="button"
-              className="products-pagination-button"
-              onClick={() => goToPage(Math.max(1, currentPage - 1))}
-              disabled={currentPage === 1}
-              aria-label="Previous product page"
-            >
-              <ChevronLeft size={17} aria-hidden="true" />
-              <span>Previous</span>
-            </button>
-            <span className="products-pagination-page">Page {currentPage} of {totalPages}</span>
-            <button
-              type="button"
-              className="products-pagination-button"
-              onClick={() => goToPage(Math.min(totalPages, currentPage + 1))}
-              disabled={currentPage === totalPages}
-              aria-label="Next product page"
-            >
-              <span>Next</span>
-              <ChevronRight size={17} aria-hidden="true" />
-            </button>
+
+            <select value={sort} onChange={(event) => setSort(event.target.value)}>
+              <option value="popular">Popularity</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="newest">Newest</option>
+            </select>
           </div>
+
+          {showCategoryFilters && (
+            <div className="balloon-filters-panel">
+              <div className="balloon-filters-header">
+                <span className="eyebrow">{categoryFilterLabel}</span>
+                <button
+                  type="button"
+                  className="mobile-filter-trigger"
+                  onClick={() => setShowMobileFilters((open) => !open)}
+                  aria-label={`Toggle ${categoryFilterLabel.toLowerCase()} filters`}
+                  aria-expanded={showMobileFilters}
+                >
+                  <Filter size={16} />
+                </button>
+              </div>
+
+              <div className={`balloon-filter-wrap ${showMobileFilters ? 'open' : ''}`}>
+                <button
+                  type="button"
+                  className={`balloon-filter-chip ${selectedCategoryFilter === 'all' ? 'active' : ''}`}
+                  onClick={() => {
+                    setSelectedCategoryFilter('all');
+                    setShowMobileFilters(false);
+                  }}
+                >
+                  All
+                </button>
+                {categoryFilterOptions.map((item) => (
+                  <button
+                    key={item}
+                    type="button"
+                    className={`balloon-filter-chip ${selectedCategoryFilter === item ? 'active' : ''}`}
+                    onClick={() => {
+                      setSelectedCategoryFilter(item);
+                      setShowMobileFilters(false);
+                    }}
+                  >
+                    {item}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="product-grid three-col products-page-grid">
+            {visibleProducts.map((product) => (
+              <ProductCard key={product.id} product={product} catalogListing />
+            ))}
+          </div>
+
+          {filteredProducts.length === 0 && <p className="empty-state">No products match the selected filters.</p>}
+
+          {filteredProducts.length > 0 && (
+            <div className="products-pagination" aria-label="Product pagination">
+              <p className="products-pagination-count">
+                Showing {firstVisibleProduct}–{lastVisibleProduct} of {filteredProducts.length} products
+              </p>
+              <label className="products-page-size">
+                <span>Products per page</span>
+                <select
+                  value={productsPerPage}
+                  onChange={(event) => setProductsPerPage(Number(event.target.value))}
+                >
+                  {(isMobileViewport ? mobileProductPageSizes : desktopProductPageSizes).map((pageSize) => (
+                    <option key={pageSize} value={pageSize}>{pageSize}</option>
+                  ))}
+                </select>
+              </label>
+              <div className="products-pagination-controls">
+                <button
+                  type="button"
+                  className="products-pagination-button"
+                  onClick={() => goToPage(Math.max(1, currentPage - 1))}
+                  disabled={currentPage === 1}
+                  aria-label="Previous product page"
+                >
+                  <ChevronLeft size={17} aria-hidden="true" />
+                  <span>Previous</span>
+                </button>
+                <span className="products-pagination-page">Page {currentPage} of {totalPages}</span>
+                <button
+                  type="button"
+                  className="products-pagination-button"
+                  onClick={() => goToPage(Math.min(totalPages, currentPage + 1))}
+                  disabled={currentPage === totalPages}
+                  aria-label="Next product page"
+                >
+                  <span>Next</span>
+                  <ChevronRight size={17} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          )}
         </div>
-      )}
+      </div>
     </div>
   );
 }

@@ -1,8 +1,8 @@
-import { ArrowRight, BadgePercent, Balloon, ChevronLeft, ChevronRight, Gift, Package, PartyPopper, ShieldCheck, ShoppingBag, Sparkles, Truck } from 'lucide-react';
+import { ArrowRight, BadgePercent, Balloon, ChevronLeft, ChevronRight, Gift, Grid2X2, Package, PartyPopper, ShieldCheck, ShoppingBag, Sparkles, Truck } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import BudgetLinks from '../components/BudgetLinks';
-import DiwaliSaleCard from '../components/DiwaliSaleCard';
+import NewYearSaleCard from '../components/NewYearSaleCard';
 import ProductCard from '../components/ProductCard';
 import FestivalSlider from '../components/FestivalSlider';
 import { useApp } from '../context/AppContext';
@@ -28,6 +28,31 @@ const homeCategories = [
   { name: 'Accessories', category: 'Accessories', to: '/products?category=Accessories', icon: Package },
 ];
 
+const mobileOverviewItems = [
+  { name: 'All', to: '/products', icon: Grid2X2 },
+  { name: 'Balloons', to: '/products/balloons-party-supplies', icon: Balloon },
+  { name: 'Daily Deals', to: '/deals', icon: BadgePercent },
+  { name: 'New Arrivals', to: '/products', icon: Sparkles },
+];
+
+const mobileCategoryTiles = [
+  { name: 'Birthday Decorations', to: '/products/decorations', imageCategory: 'Decorations' },
+  { name: 'Balloons & Party Supplies', to: '/products/balloons-party-supplies', imageCategory: 'Balloons' },
+  { name: 'Return Gifts & Accessories', to: '/products/return-gifts-accessories', imageCategory: 'Return Gifts' },
+  { name: 'HBD Banner', imageCategory: 'Decorations' },
+  { name: 'Crown', imageCategory: 'Accessories' },
+  { name: 'Candles', imageCategory: 'Cake Toppers' },
+  { name: 'Poppers & Snow Spray', imageCategory: 'Decorations' },
+  { name: 'Tape', imageCategory: 'Accessories' },
+  { name: 'Curtains', imageCategory: 'Decorations' },
+  { name: 'Arch Strip', imageCategory: 'Balloons' },
+  { name: 'Ribbens', imageCategory: 'Return Gifts' },
+  { name: 'Anniversary', imageCategory: 'Cake Toppers' },
+].map((category) => ({
+  ...category,
+  to: category.to || `/products?category=${encodeURIComponent(category.name)}`,
+}));
+
 export default function HomePage() {
   const { products } = useApp();
   const categorySliderRef = useRef(null);
@@ -44,6 +69,14 @@ export default function HomePage() {
         icon: Package,
       })),
   ];
+  const mobileTopCategories = mobileCategoryTiles.map((category) => ({
+    ...category,
+    image: products.find(
+      (product) => product.category?.toLowerCase() === category.name.toLowerCase() && product.image,
+    )?.image || products.find(
+      (product) => product.category?.toLowerCase() === category.imageCategory.toLowerCase() && product.image,
+    )?.image,
+  }));
   const [selectedCategory, setSelectedCategory] = useState(homeCategories[0]);
   const matchingCategoryProducts = products
     .filter((product) => selectedCategory.budgetAmount
@@ -74,6 +107,28 @@ export default function HomePage() {
     <div className="page-block">
       <FestivalSlider />
 
+      <nav className="mobile-home-overview container" aria-label="Product overview">
+        {mobileOverviewItems.map(({ name, to, icon: Icon }) => (
+          <Link key={name} to={to} className="mobile-overview-item">
+            <span className="mobile-overview-icon"><Icon size={19} aria-hidden="true" /></span>
+            <span>{name}</span>
+          </Link>
+        ))}
+      </nav>
+
+      <section className="mobile-top-categories container" aria-labelledby="mobile-top-categories-title">
+        <h2 id="mobile-top-categories-title">Top Categories</h2>
+        <div className="mobile-top-category-grid">
+          {mobileTopCategories.map(({ name, to, image }) => (
+            <Link key={name} to={to} className="mobile-top-category-item">
+              <img src={image} alt="" className="mobile-top-category-image" />
+              <span>{name}</span>
+            </Link>
+          ))}
+        </div>
+        <Link to="/products" className="mobile-all-categories">All categories <ArrowRight size={16} /></Link>
+      </section>
+
       <div className="container"><BudgetLinks excludedAmounts={[9]} /></div>
 
       <section className="hero-section container">
@@ -101,14 +156,14 @@ export default function HomePage() {
         </div>
       </section>
 
-      <DiwaliSaleCard />
+      <NewYearSaleCard />
 
-      <section className="container section-block">
+      <section className="container section-block featured-category-section">
         <div className="section-heading">
           <span className="eyebrow">Shop by category</span>
           <h2>Everything you need for a perfect celebration</h2>
         </div>
-        <div className="home-category-browser">
+        <div className="home-category-browser featured-category-browser">
           <nav className="home-category-nav" aria-label="Browse products by category">
             {categories.map(({ name, icon: Icon, ...category }) => (
               <button
